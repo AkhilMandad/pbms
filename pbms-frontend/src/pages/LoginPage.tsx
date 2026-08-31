@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import {
   Alert,
@@ -9,19 +9,23 @@ import {
   Card,
   CardContent,
   CircularProgress,
+  Link,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
 
 import { useAuth } from "../context/AuthContext";
+import BrandHeader from "../components/BrandHeader";
 
 type LoginForm = { username: string; password: string };
 
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [serverError, setServerError] = useState<string | null>(null);
+  const justRegistered = Boolean((location.state as { registered?: boolean } | null)?.registered);
 
   const {
     register,
@@ -42,21 +46,22 @@ export default function LoginPage() {
           : "Cannot reach the server. Is the backend running on port 8080?",
       );
     }
-  };
+   };
 
   return (
     <Box sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 2 }}>
       <Card sx={{ width: 420, maxWidth: "100%" }} elevation={3}>
         <CardContent sx={{ p: 4 }}>
-          <Typography variant="h5" component="h1">
+          <BrandHeader />
+          <Typography variant="h5" component="h1" sx={{ mb: 3 }}>
             Sign in
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            Pharmacy Benefits Management System
           </Typography>
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate>
             <Stack spacing={2.5}>
+              {justRegistered && !serverError && (
+                <Alert severity="success">Account created. Sign in to continue.</Alert>
+              )}
               {serverError && <Alert severity="error">{serverError}</Alert>}
 
               <TextField
@@ -80,6 +85,13 @@ export default function LoginPage() {
               <Button type="submit" variant="contained" size="large" disabled={isSubmitting}>
                 {isSubmitting ? <CircularProgress size={24} color="inherit" /> : "Sign in"}
               </Button>
+
+              <Typography variant="body2" align="center">
+                Don't have an account?{" "}
+                <Link component={RouterLink} to="/register">
+                  Register
+                </Link>
+              </Typography>
             </Stack>
           </form>
         </CardContent>
