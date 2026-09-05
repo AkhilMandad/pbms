@@ -9,9 +9,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.pbms.entity.Drug;
 import com.pbms.entity.Member;
+import com.pbms.entity.Pharmacy;
 import com.pbms.entity.User;
 import com.pbms.repository.DrugRepository;
 import com.pbms.repository.MemberRepository;
+import com.pbms.repository.PharmacyRepository;
 import com.pbms.repository.UserRepository;
 
 @Configuration
@@ -84,5 +86,30 @@ public class DataInitializer {
         drug.setFormularyTier(formularyTier);
         drug.setStatus(status);
         return drug;
+    }
+
+    @Bean
+    public CommandLineRunner seedPharmacies(PharmacyRepository pharmacyRepository) {
+        return args -> {
+            if (pharmacyRepository.count() == 0) {
+                pharmacyRepository.save(
+                        pharmacy("MedPlus Pharmacy", "1234567890", "12 Elm Street, Springfield", "555-0101", "Active"));
+                pharmacyRepository.save(
+                        pharmacy("CarePoint Pharmacy", "2345678901", "88 Oak Avenue, Springfield", "555-0102", "Active"));
+                pharmacyRepository.save(
+                        pharmacy("QuickScript Pharmacy", "3456789012", "5 Maple Road, Shelbyville", "555-0103", "Inactive"));
+                System.out.println("Seeded pharmacies: MedPlus Pharmacy, CarePoint Pharmacy, QuickScript Pharmacy");
+            }
+        };
+    }
+
+    private Pharmacy pharmacy(String name, String npi, String address, String phone, String status) {
+        Pharmacy pharmacy = new Pharmacy();
+        pharmacy.setName(name);
+        pharmacy.setNpi(npi);
+        pharmacy.setAddress(address);
+        pharmacy.setPhone(phone);
+        pharmacy.setStatus(status);
+        return pharmacy;
     }
 }

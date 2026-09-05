@@ -6,6 +6,11 @@ import DashboardHome from "./pages/DashboardHome";
 import MembersPage from "./pages/MembersPage";
 import MemberDetailPage from "./pages/MemberDetailPage";
 import DrugFormularyPage from "./pages/DrugFormularyPage";
+import SubmitClaimPage from "./pages/SubmitClaimPage";
+import ClaimsHistoryPage from "./pages/ClaimsHistoryPage";
+import PharmaciesPage from "./pages/PharmaciesPage";
+import ReportsPage from "./pages/ReportsPage";
+import UsersPage from "./pages/UsersPage";
 import LoginPage from "./pages/LoginPage";
 import RegistrationPage from "./pages/RegistrationPage";
 
@@ -21,6 +26,12 @@ export default function App() {
           <Route path="members" element={<MembersPage />} />
           <Route path="members/:memberId" element={<MemberDetailPage />} />
           <Route path="drugs" element={<DrugFormularyPage />} />
+          <Route path="claims" element={<ClaimsHistoryPage />} />
+          <Route path="claims/submit" element={<SubmitClaimPage />} />
+          <Route path="claims/history" element={<ClaimsHistoryPage />} />
+          <Route path="pharmacies" element={<PharmaciesPage />} />
+          <Route path="reports" element={<ReportsPage />} />
+          <Route path="users" element={<UsersPage />} />
         </Route>
       </Route>
 
